@@ -1,0 +1,12 @@
+CREATE TABLE `post` (
+  `titolo` varchar(256) NOT NULL,
+  `body` text NOT NULL,
+  `id` int UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+ALTER TABLE `post`
+  ADD PRIMARY KEY (`id`);
+
+ALTER TABLE `post`
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+COMMIT;
