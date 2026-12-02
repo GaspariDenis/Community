@@ -1,16 +1,21 @@
 <?php
     include_once "config.php";
+    include_once Post;
+    include_once Database;
 
     if(isset($_POST["titolo"]) && isset($_POST["body"])){
-        $db = new PDO(
-            "mysql:host=db;dbname=scuola;",
-            getenv("DB_USER"),
-            getenv("DB_PASSWORD")
-        );
+        $post = new Post(null, $_POST["titolo"], $_POST["body"]);
+    
+        $db = Database::getInstance();
+        $db->insertPost($post);
+        
+        header("Location: " . index);
+        exit();
+    }
 
-        $statement = "insert into post(titolo, body) values(?, ?);";
-        $query = $db->prepare($statement);
-        $query->execute([$_POST["titolo"], $_POST["body"]]);
+    if(isset($_POST["delete"])){
+        $db = Database::getInstance();
+        $db->deletePost($_POST["delete"]);
 
         header("Location: " . index);
         exit();
@@ -35,6 +40,14 @@
             <input type="hidden" name="path" value="createPost">
             <button type="submit">Crea post</button>
         </form>
+        <form method="post" action=".">
+            <input type="hidden" name="path" value="deletePost">
+            <button type="submit">Elimina post</button>
+        </form>
+        <form method="post" action=".">
+            <input type="hidden" name="path" value="modifyPost">
+            <button type="submit">Modifica post</button>
+        </form>
     </div>
     <div class="body">
         <?php
@@ -51,6 +64,12 @@
                     break;
                 case "createPost":
                     include_once inserisciPostPath;
+                    break;
+                case "deletePost":
+                    include_once eliminaPostPath;
+                    break;
+                case "modifyPost":
+                    include_once modificaPostPath;
                     break;
                 default :
                     echo "<h3>La pagina non esiste</h3>";

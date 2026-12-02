@@ -2,11 +2,13 @@
 
 class Post {
 
-    public $title;
+    public $titolo;
     public $descrizione;
+    public $id;
 
-    public __contructur($title, $desc) {
-        $this->title = $title;
+    public function __construct($id, $title, $desc) {
+        $this->id = $id;
+        $this->titolo = $title;
         $this->descrizione = $desc;
     }
 }

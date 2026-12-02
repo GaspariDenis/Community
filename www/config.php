@@ -1,8 +1,11 @@
 <?php
-    define("homePath", __DIR__ . "/home/home.php");
-    define("inserisciPostPath", __DIR__ . "/inserimento/post.php");
+    define("homePath", __DIR__ . "/common/home.php");
+    define("inserisciPostPath", __DIR__ . "/common/inserimento.php");
+    define("eliminaPostPath", __DIR__ . "/common/eliminazione.php");
+    define("modificaPostPath", __DIR__ . "/common/modifica.php");
     define("index", "index.php");
 
     //classi
-    define("Posti", __DIR__ . "/src/vo/posti.php");
+    define("Post", __DIR__ . "/src/vo/Post.php");
+    define("Database", __DIR__ . "/src/db/operation.php");
 ?>
