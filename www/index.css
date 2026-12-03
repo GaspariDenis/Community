@@ -1,205 +1,272 @@
 @import url("https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&display=swap");
- 
+
 :root {
-    --basement: #1b1512;
-    --basement-light: #2a201b;
-    --paper: #e8dcc4;
-    --ink: #2b1d17;
-    --blood: #a3281c;
-    --blood-dark: #701810;
-    --tear: #7fb4d6;
- 
-    --font-display: "Permanent Marker", "Segoe Print", "Comic Sans MS", cursive;
-    --font-body: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --basement: #1b1512;
+  --basement-light: #2a201b;
+  --paper: #e8dcc4;
+  --ink: #2b1d17;
+  --blood: #a3281c;
+  --blood-dark: #701810;
+  --tear: #7fb4d6;
+  --tear-dark: #4e83a6;
+
+  --font-display: "Permanent Marker", "Segoe Print", "Comic Sans MS", cursive;
+  --font-body: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
 }
- 
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
- 
+
 body {
-    margin: 0;
-    min-height: 100vh;
-    background-color: var(--basement);
-    background-image:
-        radial-gradient(ellipse at top, rgba(163, 40, 28, 0.18), transparent 60%),
-        repeating-linear-gradient(0deg, transparent 0 47px, rgba(0, 0, 0, 0.25) 47px 48px),
-        repeating-linear-gradient(90deg, transparent 0 63px, rgba(0, 0, 0, 0.18) 63px 64px);
-    color: var(--paper);
-    font-family: var(--font-body);
-    font-size: 1.2rem;
-    line-height: 1.5;
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--basement);
+  background-image:
+    radial-gradient(ellipse at top, rgba(163, 40, 28, 0.18), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 47px,
+      rgba(0, 0, 0, 0.25) 47px 48px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 63px,
+      rgba(0, 0, 0, 0.18) 63px 64px
+    );
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  line-height: 1.5;
 }
- 
-/* ---------- Intestazione e navigazione ---------- */
- 
-.title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
-    max-width: 52rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 1rem;
-    border-bottom: 3px solid var(--blood);
+
+/* ---------- Intestazione e navigazione principale ---------- */
+
+body > .title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 1rem;
+  border-bottom: 3px solid var(--blood);
 }
- 
-.title h2 {
-    flex: 1 0 100%;
-    margin: 0 0 0.5rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 6vw, 3rem);
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--paper);
-    text-shadow: 3px 3px 0 var(--blood-dark);
-    transform: rotate(-1deg);
+
+body > .title h2 {
+  flex: 1 0 100%;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--paper);
+  text-shadow: 3px 3px 0 var(--blood-dark);
+  transform: rotate(-1deg);
 }
- 
-.title form {
-    margin: 0;
+
+body > .title form {
+  margin: 0;
 }
- 
+
 /* ---------- Pulsanti ---------- */
- 
+
 button,
 input[type="submit"] {
-    padding: 0.45rem 1.1rem;
-    border: 3px solid var(--paper);
-    border-radius: 6px 10px 7px 11px;
-    background: var(--blood);
-    color: var(--paper);
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    cursor: pointer;
-    transition: transform 0.1s ease, background-color 0.1s ease;
+  padding: 0.45rem 1.1rem;
+  border: 3px solid var(--paper);
+  border-radius: 6px 10px 7px 11px;
+  background: var(--blood);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    background-color 0.1s ease;
 }
- 
+
 button:hover,
 input[type="submit"]:hover {
-    background: var(--blood-dark);
-    transform: rotate(-1.5deg);
+  background: var(--blood-dark);
+  transform: rotate(-1.5deg);
 }
- 
+
 button:active,
 input[type="submit"]:active {
-    transform: translateY(2px);
+  transform: translateY(2px);
 }
- 
+
 /* ---------- Contenuto ---------- */
- 
+
 .body {
-    max-width: 52rem;
-    margin: 0 auto;
-    padding: 1.5rem 1.25rem 3rem;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
 }
- 
+
 .body > h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    color: var(--tear);
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--tear);
 }
- 
-/* Post */
- 
-.card {
-    margin-bottom: 1.5rem;
-    padding: 1.1rem 1.4rem 1.3rem;
-    border: 3px solid var(--ink);
-    border-left: 10px solid var(--blood);
-    border-radius: 4px 12px 6px 14px;
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+
+/* ---------- Post (Home, Modifica ed Eliminazione) ---------- */
+
+.card,
+.card-deletion {
+  margin-bottom: 1.5rem;
+  padding: 1.1rem 1.4rem 1.3rem;
+  border: 3px solid var(--ink);
+  border-left: 10px solid var(--blood);
+  border-radius: 4px 12px 6px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
 }
- 
-.card:nth-child(even) {
-    transform: rotate(0.4deg);
+
+.card:nth-child(even),
+.card-deletion:nth-child(even) {
+  transform: rotate(0.4deg);
 }
- 
-.card:nth-child(odd) {
-    transform: rotate(-0.3deg);
+
+.card:nth-child(odd),
+.card-deletion:nth-child(odd) {
+  transform: rotate(-0.3deg);
 }
- 
-.card h3 {
-    margin: 0 0 0.4rem;
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 400;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
+
+.card h3,
+.card-deletion h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
- 
-.card h4 {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 400;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
+
+.card h4,
+.card-deletion h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
- 
-/* ---------- Form di creazione post ---------- */
- 
-.body form {
-    max-width: 36rem;
-    padding: 1.25rem 1.4rem 1.5rem;
-    border: 3px dashed var(--paper);
-    border-radius: 8px 14px 9px 16px;
-    background: var(--basement-light);
+
+/* Intestazione interna delle card di modifica/eliminazione */
+
+.card-deletion .title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px dashed rgba(43, 29, 23, 0.3);
 }
- 
-.body form br {
-    display: none;
+
+.card-deletion .title h3 {
+  margin: 0;
+  flex: 1;
 }
- 
+
+.card-deletion .title form {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.card-deletion .title button {
+  border-color: var(--ink);
+  font-size: 0.95rem;
+  padding: 0.35rem 0.9rem;
+}
+
+/* Stile specifico per la card quando contiene il pulsante Modifica */
+.card-deletion:has(input[name="modify"]) {
+  border-left-color: var(--tear-dark);
+}
+
+.card-deletion:has(input[name="modify"]) .title button {
+  background: var(--tear-dark);
+  color: var(--paper);
+}
+
+.card-deletion:has(input[name="modify"]) .title button:hover {
+  background: #3b6887;
+}
+
+/* ---------- Form di creazione e modifica post ---------- */
+
+.body form:has(textarea) {
+  max-width: 36rem;
+  padding: 1.25rem 1.4rem 1.5rem;
+  border: 3px dashed var(--paper);
+  border-radius: 8px 14px 9px 16px;
+  background: var(--basement-light);
+}
+
+.body form:has(textarea) br {
+  display: none;
+}
+
 .body label {
-    display: block;
-    margin-bottom: 0.25rem;
-    font-family: var(--font-display);
-    font-size: 1.1rem;
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
 }
- 
+
 .body input[type="text"],
 .body textarea {
-    display: block;
-    width: 100%;
-    margin-bottom: 1.1rem;
-    padding: 0.55rem 0.7rem;
-    border: 3px solid var(--ink);
-    border-radius: 4px 8px 5px 9px;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 1.15rem;
+  display: block;
+  width: 100%;
+  margin-bottom: 1.1rem;
+  padding: 0.55rem 0.7rem;
+  border: 3px solid var(--ink);
+  border-radius: 4px 8px 5px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
 }
- 
+
 .body textarea {
-    min-height: 9rem;
-    resize: vertical;
+  min-height: 9rem;
+  resize: vertical;
 }
- 
-/* ---------- Accessibilità ---------- */
- 
+
+/* ---------- Accessibilità e Responsive ---------- */
+
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid var(--tear);
-    outline-offset: 3px;
+  outline: 3px solid var(--tear);
+  outline-offset: 3px;
 }
- 
+
 @media (max-width: 480px) {
-    body {
-        font-size: 1.1rem;
-    }
- 
-    .card {
-        padding: 0.9rem 1rem 1.1rem;
-    }
+  body {
+    font-size: 1.1rem;
+  }
+
+  .card,
+  .card-deletion {
+    padding: 0.9rem 1rem 1.1rem;
+  }
+
+  .card-deletion .title {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card-deletion .title button {
+    width: 100%;
+  }
 }
- 
+
 @media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none !important;
-    }
+  * {
+    transition: none !important;
+  }
 }
- 

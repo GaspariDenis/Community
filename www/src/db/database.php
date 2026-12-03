@@ -1,4 +1,7 @@
 <?php
+include_once Post;
+include_once PostDB;
+
 class Database {
     private $db;
     private static $instance = null;
@@ -25,6 +28,18 @@ class Database {
         return $posts;
     }
 
+    public function getPost($id): Post {
+        $statement = "select id, titolo, body as descrizione from post where id=?;";
+        $query = $this->db->prepare($statement);
+        $query->execute([$id]);
+        $dbPost = $query->fetchObject(PostDB::class);
+        return new Post(
+            $dbPost->id,
+            $dbPost->titolo,
+            $dbPost->descrizione,
+        );
+    }
+
     public function insertPost($post) : void {
         $statement = "insert into post(titolo, body) values(?, ?);";
         $query = $this->db->prepare($statement);
@@ -38,7 +53,7 @@ class Database {
     }
 
     public function updatePost($post) : void {
-        $statement = "update posts set titolo=? body=? where id=?";
+        $statement = "update post set titolo=?, body=? where id=?";
         $query = $this->db->prepare($statement);
         $query->execute([$post->titolo, $post->descrizione, $post->id]);
     }

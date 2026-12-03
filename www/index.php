@@ -3,20 +3,33 @@
     include_once Post;
     include_once Database;
 
+    if(isset($_POST["delete"])){
+        $db = Database::getInstance();
+        $db->deletePost($_POST["delete"]);
+
+        header("Location: " . index);
+        exit();
+    }
+
+    if(isset($_POST["modify"])){
+        if(isset($_POST["titolo"]) && isset($_POST["body"])){
+            $post = new Post($_POST["modify"], $_POST["titolo"], $_POST["body"]);
+    
+            $db = Database::getInstance();
+            $db->updatePost($post);
+        
+            header("Location: " . index);
+            exit();
+        }
+        $_POST["path"] = "modifyAction";
+    }
+
     if(isset($_POST["titolo"]) && isset($_POST["body"])){
         $post = new Post(null, $_POST["titolo"], $_POST["body"]);
     
         $db = Database::getInstance();
         $db->insertPost($post);
         
-        header("Location: " . index);
-        exit();
-    }
-
-    if(isset($_POST["delete"])){
-        $db = Database::getInstance();
-        $db->deletePost($_POST["delete"]);
-
         header("Location: " . index);
         exit();
     }
@@ -70,6 +83,9 @@
                     break;
                 case "modifyPost":
                     include_once modificaPostPath;
+                    break;
+                case "modifyAction":
+                    include_once modificaPostActionPath;
                     break;
                 default :
                     echo "<h3>La pagina non esiste</h3>";
