@@ -1,6 +1,7 @@
 <?php
 include_once Post;
 include_once PostDB;
+include_once Condition;
 
 class Database {
     private $db;
@@ -28,7 +29,7 @@ class Database {
         return $posts;
     }
 
-    public function getPost($id): Post {
+    public function getPost($id, Condition|null $condition = null): Post {
         $statement = "select id, titolo, body as descrizione from post where id=?;";
         $query = $this->db->prepare($statement);
         $query->execute([$id]);
