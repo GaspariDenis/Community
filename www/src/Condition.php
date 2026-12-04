@@ -1,5 +1,5 @@
 <?php
-    class Contition {
+    class Condition {
         //TODO
     }
 ?>
