@@ -8,7 +8,5 @@
 
     //classi
     define("Post", __DIR__ . "/src/vo/Post.php");
-    define("PostDB", __DIR__ . "/src/vo/postDB.php");
     define("Database", __DIR__ . "/src/db/database.php");
-    define("Condition", __DIR__ . "/src/Condition.php");
 ?>
