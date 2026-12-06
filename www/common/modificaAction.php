@@ -3,7 +3,6 @@
         exit();
     
     include_once Database;
-    include_once Post;
 
     $db = Database::getInstance();
     $post = $db->getPost($_POST["modify"]);

@@ -7,6 +7,6 @@
     define("index", "index.php");
 
     //classi
-    define("Post", __DIR__ . "/src/vo/Post.php");
+    include_once __DIR__ . "/src/vo/include.php";
     define("Database", __DIR__ . "/src/db/database.php");
 ?>

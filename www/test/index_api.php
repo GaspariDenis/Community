@@ -1,5 +1,9 @@
 <?php
-require_once __DIR__ . '/api.php';
+include_once __DIR__ . "/config.php";
+if(!ACTIVE_TEST)    return;
+
+include_once __DIR__ . "/../src/repo/config.php";
+include_once IsaacApi;
 
 $api = new IsaacApi();
 
@@ -7,6 +11,7 @@ $type = $_GET['type'] ?? 'item'; // 'item' oppure 'character'
 $query = $_GET['q'] ?? ($type === 'character' ? 'Isaac' : 'Brimstone');
 
 $searchResults = [];
+/** @var ItemAPI|CharacterAPI|null $details */
 $details = null;
 
 if (!empty(trim($query))) {
@@ -23,7 +28,7 @@ if (!empty(trim($query))) {
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>Test API - Item & Personaggi</title>
+    <title>Test API - CharacterAPI & ItemAPI</title>
     <style>
         body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #1e1e24; color: #f4f4f6; }
         form { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -39,14 +44,14 @@ if (!empty(trim($query))) {
 </head>
 <body>
 
-    <h1>Test IsaacWikiApi (Item & Personaggi)</h1>
+    <h1>Test IsaacWikiApi (`CharacterAPI` & `ItemAPI`)</h1>
 
     <form method="GET">
         <select name="type">
             <option value="item" <?= $type === 'item' ? 'selected' : '' ?>>Item (Attivi / Passivi)</option>
             <option value="character" <?= $type === 'character' ? 'selected' : '' ?>>Personaggi</option>
         </select>
-        <input type="text" name="q" value="<?= htmlspecialchars($query) ?>" placeholder="Es. Brimstone, The D6, Azazel, Tainted Isaac...">
+        <input type="text" name="q" value="<?= htmlspecialchars($query) ?>" placeholder="Es. Brimstone, The D6, Azazel, ???...">
         <button type="submit">Cerca su Wiki.gg</button>
     </form>
 
@@ -56,7 +61,7 @@ if (!empty(trim($query))) {
 
     <?php if (!empty($searchResults)): ?>
         <div class="card">
-            <h3>1. Risultati filtrati per categoria (<?= $type === 'character' ? 'Personaggi' : 'Item' ?>):</h3>
+            <h3>1. Risultati ricerca (<?= $type === 'character' ? 'Personaggi' : 'Item' ?>):</h3>
             <ul>
                 <?php foreach ($searchResults as $title): ?>
                     <li>
@@ -70,37 +75,47 @@ if (!empty(trim($query))) {
     <?php endif; ?>
 
     <div class="card">
-        <h3>2. Dettagli estratti (pronti per la tabella `<?= htmlspecialchars($type) ?>`):</h3>
-        <?php if ($details && $details['id'] !== null): ?>
-            <div style="display: flex; gap: 20px; align-items: center;">
-                <?php if (!empty($details['image_url'])): ?>
-                    <img src="<?= htmlspecialchars($details['image_url']) ?>" alt="">
-                <?php endif; ?>
+        <h3>2. Oggetto restituito (`<?= $details instanceof CharacterAPI ? 'CharacterAPI' : ($details instanceof ItemAPI ? 'ItemAPI' : 'null') ?>`):</h3>
 
+        <?php if ($details instanceof CharacterAPI): ?>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <?php if ($details->image_url !== ''): ?>
+                    <img src="<?= htmlspecialchars($details->image_url) ?>" alt="<?= htmlspecialchars($details->name) ?>">
+                <?php endif; ?>
                 <div>
-                    <?php if ($type === 'character'): ?>
-                        <h2 style="margin: 0;"><?= htmlspecialchars($details['character_name']) ?> (ID: <?= $details['id'] ?>)</h2>
-                        <span class="badge"><?= $details['is_tainted'] ? 'Tainted Character' : 'Normal Character' ?></span>
-                    <?php else: ?>
-                        <h2 style="margin: 0;"><?= htmlspecialchars($details['item_name']) ?> (ID: <?= $details['id'] ?>)</h2>
-                        <p style="font-style: italic; color: #ccc; margin: 4px 0;">"<?= htmlspecialchars($details['tagline']) ?>"</p>
-                        <span class="badge">Tipo: <?= htmlspecialchars($details['item_type']) ?></span>
-                        <span class="badge">Qualità: <?= $details['quality'] ?></span>
-                        <?php if ($details['max_charges'] !== null): ?>
-                            <span class="badge">Cariche: <?= $details['max_charges'] ?></span>
-                        <?php endif; ?>
+                    <h2 style="margin: 0;"><?= htmlspecialchars($details->name) ?> (ID: <?= $details->id ?>)</h2>
+                    <span class="badge"><?= $details->is_tainted ? 'Tainted Character' : 'Normal Character' ?></span>
+                </div>
+            </div>
+            <p><strong>Descrizione:</strong> <?= htmlspecialchars($details->description) ?></p>
+
+            <h4>Dump oggetto `CharacterAPI`:</h4>
+            <pre><?php print_r($details); ?></pre>
+
+        <?php elseif ($details instanceof ItemAPI): ?>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <?php if ($details->image_url !== ''): ?>
+                    <img src="<?= htmlspecialchars($details->image_url) ?>" alt="<?= htmlspecialchars($details->name) ?>">
+                <?php endif; ?>
+                <div>
+                    <h2 style="margin: 0;"><?= htmlspecialchars($details->name) ?> (ID: <?= $details->id ?>)</h2>
+                    <p style="font-style: italic; color: #ccc; margin: 4px 0;">"<?= htmlspecialchars($details->tagline) ?>"</p>
+                    <span class="badge">Tipo: <?= $details->is_active ? 'Attivo' : 'Passivo' ?></span>
+                    <span class="badge">Qualità: <?= $details->quality ?></span>
+                    <?php if ($details->is_active): ?>
+                        <span class="badge">Cariche: <?= $details->recharge ?></span>
                     <?php endif; ?>
                 </div>
             </div>
+            <p><strong>Descrizione:</strong> <?= htmlspecialchars($details->description) ?></p>
 
-            <p><strong>Descrizione:</strong> <?= htmlspecialchars($type === 'character' ? $details['character_description'] : $details['item_description']) ?></p>
-
-            <h4>Array PHP restituito:</h4>
+            <h4>Dump oggetto `ItemAPI`:</h4>
             <pre><?php print_r($details); ?></pre>
+
         <?php else: ?>
             <p class="error">
-                Nessun <?= $type === 'character' ? 'personaggio' : 'item' ?> trovato con il nome esatto "<?= htmlspecialchars($query) ?>".
-                Se hai cercato una parola parziale, clicca su uno dei suggerimenti nel box sopra.
+                Nessun <?= $type === 'character' ? 'personaggio' : 'item' ?> trovato con il nome "<?= htmlspecialchars($query) ?>".
+                Prova a selezionare uno dei suggerimenti nel box sopra.
             </p>
         <?php endif; ?>
     </div>

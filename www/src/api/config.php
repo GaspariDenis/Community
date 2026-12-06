@@ -1,3 +1,3 @@
 <?php
-    define("", __DIR__ . "/vo");
+    include_once __DIR__ . "/vo/include.php";
 ?>

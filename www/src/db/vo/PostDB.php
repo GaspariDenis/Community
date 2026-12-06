@@ -1,12 +1,13 @@
 <?php
+include_once __DIR__ ."/config.php";
+include_once RunDB;
 
 class PostDB {
 
-    public $titolo;
-    public $descrizione;
-    public $id;
-
-    public function __construct() {}
+    public string $titolo;
+    public string $descrizione;
+    public int $id;
+    public ?RunDB $run = null;
 }
 
 ?>

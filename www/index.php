@@ -1,6 +1,5 @@
 <?php
     include_once "config.php";
-    include_once Post;
     include_once Database;
 
     if(isset($_POST["delete"])){

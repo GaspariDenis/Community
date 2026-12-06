@@ -1,5 +1,4 @@
 <?php
-    include_once Post;
     include_once Database;
 
     $db = Database::getInstance();
