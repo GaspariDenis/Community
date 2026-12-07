@@ -4,9 +4,10 @@
     define("eliminaPostPath", __DIR__ . "/common/eliminazione.php");
     define("modificaPostPath", __DIR__ . "/common/modifica.php");
     define("modificaPostActionPath", __DIR__ . "/common/modificaAction.php");
+    define("viewPostPath", __DIR__ . "/common/visualizzaPost.php");
+    define("viewItemPath", __DIR__ . "/common/visualizzaItem.php");
+    define("viewCharacterPath", __DIR__ . "/common/visualizzaCharacter.php");
     define("index", "index.php");
 
-    //classi
-    include_once __DIR__ . "/src/vo/include.php";
-    define("Database", __DIR__ . "/src/db/database.php");
+    include_once __DIR__ . "/src/repo/repository.php";
 ?>

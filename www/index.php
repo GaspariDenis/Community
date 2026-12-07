@@ -2,35 +2,44 @@
     include_once "config.php";
     include_once Database;
 
+    $repo = Repository::getInstance();
+
     if(isset($_POST["delete"])){
-        $db = Database::getInstance();
-        $db->deletePost($_POST["delete"]);
+        $repo->deletePost($_POST["delete"]);
 
         header("Location: " . index);
         exit();
     }
 
     if(isset($_POST["modify"])){
-        if(isset($_POST["titolo"]) && isset($_POST["body"])){
-            $post = new Post($_POST["modify"], $_POST["titolo"], $_POST["body"]);
-    
-            $db = Database::getInstance();
-            $db->updatePost($post);
-        
+        $postId = (int) $_POST["modify"];
+        $titolo = trim($_POST["titolo"] ?? "");
+        $body = trim($_POST["body"] ?? "");
+        $charName = !empty($_POST["selected_character"]) ? $_POST["selected_character"] : null;
+        $items = isset($_POST["selected_items"]) && is_array($_POST["selected_items"]) ? $_POST["selected_items"] : [];
+        $seed = !empty(trim($_POST["seed"] ?? "")) ? trim($_POST["seed"]) : null;
+
+        if ($titolo !== "" && $body !== "") {
+            $repo->updatePost($postId, $titolo, $body, $charName, $items, $seed);
             header("Location: " . index);
             exit();
         }
         $_POST["path"] = "modifyAction";
     }
 
-    if(isset($_POST["titolo"]) && isset($_POST["body"])){
-        $post = new Post(null, $_POST["titolo"], $_POST["body"]);
-    
-        $db = Database::getInstance();
-        $db->insertPost($post);
-        
-        header("Location: " . index);
-        exit();
+    if (isset($_POST["create"])) {
+        $titolo = trim($_POST["titolo"] ?? "");
+        $body = trim($_POST["body"] ?? "");
+        $charName = !empty($_POST["selected_character"]) ? $_POST["selected_character"] : null;
+        $items = isset($_POST["selected_items"]) && is_array($_POST["selected_items"]) ? $_POST["selected_items"] : [];
+        $seed = !empty(trim($_POST["seed"] ?? "")) ? trim($_POST["seed"]) : null;
+
+        if ($titolo !== "" && $body !== "") {
+            $repo->createPost($titolo, $body, $charName, $items, $seed);
+            header("Location: " . index);
+            exit();
+        }
+        $_POST["path"] = "createPost";
     }
 ?>
 <!DOCTYPE html>
@@ -85,6 +94,15 @@
                     break;
                 case "modifyAction":
                     include_once modificaPostActionPath;
+                    break;
+                case "viewPost":
+                    include_once viewPostPath;
+                    break;
+                case "viewItem":
+                    include_once viewItemPath;
+                    break;
+                case "viewCharacter":
+                    include_once viewCharacterPath;
                     break;
                 default :
                     echo "<h3>La pagina non esiste</h3>";
