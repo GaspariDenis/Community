@@ -1,5 +1,6 @@
 <?php
     class Item{
+        public int $id;
         public string $name;
         public string $tagline;
         public bool $is_active;
@@ -9,6 +10,7 @@
         public ?int $recharge;
 
         public function __construct(
+            int $id,
             string $name, 
             string $tagline, 
             bool $is_active, 
@@ -17,6 +19,7 @@
             string $image_url, 
             ?int $recharge
         ){
+            $this->id = $id;
             $this->name = $name;
             $this->tagline = $tagline;
             $this->is_active = $is_active;

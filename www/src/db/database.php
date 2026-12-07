@@ -34,6 +34,21 @@ class Database {
         return $out ?: null;
     }
 
+    public  function getItemById(int $itemId) : ?ItemDB {
+        $query = "
+            select
+                id, item_name as name, tagline, (item_type = 'active') as is_active, quality, item_description as description, image_url, max_charges as recharge
+            from
+                item
+            where
+                id = ?
+            limit 1;";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$itemId]);
+        $out = $statement->fetchObject(ItemDB::class);
+        return $out ?: null;
+    }
+
     public function insertItem(ItemDB $item): void {
         $query = "insert ignore into item (id, item_name, tagline, item_type, quality, item_description, image_url, max_charges)
             values (?,?,?,?,?,?,?,?);";
@@ -58,12 +73,30 @@ class Database {
                 character_description AS description,
                 is_tainted,
                 image_url
-            from character
+            from `character`
             where character_name = ?
             limit 1;
         ";
         $statement = $this->db->prepare($query);
         $statement->execute([$name]);
+        $out = $statement->fetchObject(CharacterDB::class);
+        return $out ?: null;
+    }
+
+    public function getCharacterById(int $id): ?CharacterDB {
+        $query = "
+            select 
+                id,
+                character_name AS name,
+                character_description AS description,
+                is_tainted,
+                image_url
+            from `character`
+            where id = ?
+            limit 1;
+        ";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$id]);
         $out = $statement->fetchObject(CharacterDB::class);
         return $out ?: null;
     }
