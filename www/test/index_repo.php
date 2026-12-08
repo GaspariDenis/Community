@@ -199,11 +199,11 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
     <h1>Test Repository</h1>
 
     <?php if ($error): ?>
-        <div class="err"><strong>Errore:</strong> <?= htmlspecialchars($error) ?></div>
+        <div class="err"><strong>Errore:</strong> <?php echo $error ?></div>
     <?php endif; ?>
 
     <?php foreach ($logs as $msg): ?>
-        <div class="log"><?= htmlspecialchars($msg) ?></div>
+        <div class="log"><?php echo $msg ?></div>
     <?php endforeach; ?>
 
     <!-- EVENTUALE SCHEDA ISPEZIONATA TRAMITE getCharacterById / getItemById -->
@@ -215,19 +215,19 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
             </div>
             <?php if ($inspectedChar): ?>
                 <p>
-                    <img class="sprite" src="<?= htmlspecialchars($inspectedChar->image_url) ?>" alt="">
-                    <strong><?= htmlspecialchars($inspectedChar->name) ?></strong> (ID: <?= $inspectedChar->id ?> | <?= $inspectedChar->is_tainted ? 'Tainted' : 'Normale' ?>)<br>
-                    <small><?= htmlspecialchars($inspectedChar->description) ?></small>
+                    <img class="sprite" src="<?php echo $inspectedChar->image_url ?>" alt="">
+                    <strong><?php echo $inspectedChar->name ?></strong> (ID: <?php echo $inspectedChar->id ?> | <?php echo $inspectedChar->is_tainted ? 'Tainted' : 'Normale' ?>)<br>
+                    <small><?php echo $inspectedChar->description ?></small>
                 </p>
             <?php endif; ?>
                        <?php if ($inspectedItem): ?>
                 <p>
-                    <img class="sprite" src="<?= htmlspecialchars($inspectedItem->image_url) ?>" alt="">
-                    <strong><?= htmlspecialchars($inspectedItem->name) ?></strong>
-                    (ID: <?= $inspectedItem->id ?> | Qualità: <?= $inspectedItem->quality ?> |
-                    <?= $inspectedItem->is_active ? "Attivo ({$inspectedItem->recharge} cariche)" : 'Passivo' ?>)<br>
-                    <em>"<?= htmlspecialchars($inspectedItem->tagline) ?>"</em><br>
-                    <small><?= htmlspecialchars($inspectedItem->description) ?></small>
+                    <img class="sprite" src="<?php echo $inspectedItem->image_url ?>" alt="">
+                    <strong><?php echo $inspectedItem->name ?></strong>
+                    (ID: <?php echo $inspectedItem->id ?> | Qualità: <?php echo $inspectedItem->quality ?> |
+                    <?php echo $inspectedItem->is_active ? "Attivo ({$inspectedItem->recharge} cariche)" : 'Passivo' ?>)<br>
+                    <em>"<?php echo $inspectedItem->tagline ?>"</em><br>
+                    <small><?php echo $inspectedItem->description ?></small>
                 </p>
             <?php endif; ?>
         </div>
@@ -235,24 +235,24 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
 
     <!-- FORM STATELESS DI CREAZIONE / MODIFICA POST + RUN -->
     <div class="card">
-        <h2><?= $editPostId !== null ? "Modifica Post #{$editPostId}" : "Crea Nuovo Post (con o senza Run)" ?></h2>
+        <h2><?php echo $editPostId !== null ? "Modifica Post #{$editPostId}" : "Crea Nuovo Post (con o senza Run)" ?></h2>
 
         <form method="POST" action="index_repo.php">
             <!-- Stato persistente stateless passato tramite input hidden -->
-            <input type="hidden" name="edit_post_id" value="<?= $editPostId ?? '' ?>">
-            <input type="hidden" name="selected_character" value="<?= htmlspecialchars($selectedCharacter) ?>">
+            <input type="hidden" name="edit_post_id" value="<?php echo $editPostId ?? '' ?>">
+            <input type="hidden" name="selected_character" value="<?php echo $selectedCharacter ?>">
             <?php foreach ($selectedItems as $itName): ?>
-                <input type="hidden" name="selected_items[]" value="<?= htmlspecialchars($itName) ?>">
+                <input type="hidden" name="selected_items[]" value="<?php echo $itName ?>">
             <?php endforeach; ?>
 
             <div style="margin-bottom:10px;">
                 <label><strong>Titolo Post:</strong></label><br>
-                <input type="text" name="titolo" value="<?= htmlspecialchars($titolo) ?>" style="width:100%; box-sizing:border-box; margin-top:4px;" placeholder="Es. Run incredibile con Brimstone">
+                <input type="text" name="titolo" value="<?php echo $titolo ?>" style="width:100%; box-sizing:border-box; margin-top:4px;" placeholder="Es. Run incredibile con Brimstone">
             </div>
 
             <div style="margin-bottom:10px;">
                 <label><strong>Descrizione / Testo:</strong></label>
-                <textarea name="descrizione" placeholder="Racconta la tua run o scrivi un post normale..."><?= htmlspecialchars($descrizione) ?></textarea>
+                <textarea name="descrizione" placeholder="Racconta la tua run o scrivi un post normale..."><?php echo $descrizione ?></textarea>
             </div>
 
             <!-- SEZIONE PERSONAGGIO -->
@@ -261,10 +261,10 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
 
                 <?php if ($previewCharObj): ?>
                     <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
-                        <img class="sprite" src="<?= htmlspecialchars($previewCharObj->image_url) ?>" alt="">
+                        <img class="sprite" src="<?php echo $previewCharObj->image_url ?>" alt="">
                         <div>
-                            <strong><?= htmlspecialchars($previewCharObj->name) ?></strong> (ID: <?= $previewCharObj->id ?>)
-                            | Seed: <input type="text" name="seed" value="<?= htmlspecialchars($seed) ?>" placeholder="ABCD 1234" style="width:130px;">
+                            <strong><?php echo $previewCharObj->name ?></strong> (ID: <?php echo $previewCharObj->id ?>)
+                            | Seed: <input type="text" name="seed" value="<?php echo $seed ?>" placeholder="ABCD 1234" style="width:130px;">
                         </div>
                         <button type="submit" name="action" value="clear_char" class="btn btn-red">Rimuovi Run</button>
                     </div>
@@ -272,15 +272,15 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
                     <p style="color:#aaa; margin-top:0;">Nessun personaggio selezionato (il post verrà salvato senza run).</p>
                 <?php endif; ?>
 
-                <input type="text" name="char_search_query" value="<?= htmlspecialchars($charSearchQuery) ?>" placeholder="Cerca personaggio (es. Isaac, Azazel, ???)">
+                <input type="text" name="char_search_query" value="<?php echo $charSearchQuery ?>" placeholder="Cerca personaggio (es. Isaac, Azazel, ???)">
                 <button type="submit" name="action" value="search_char" class="btn btn-blue">Cerca Personaggio</button>
 
                 <?php if (!empty($charSearchResults)): ?>
                     <div style="margin-top:8px;">
                         <small>Clicca per selezionare:</small><br>
                         <?php foreach ($charSearchResults as $cName): ?>
-                            <button type="submit" name="char_to_select" value="<?= htmlspecialchars($cName) ?>" class="btn btn-gray" style="margin-top:4px;">
-                                + <?= htmlspecialchars($cName) ?>
+                            <button type="submit" name="char_to_select" value="<?php echo $cName ?>" class="btn btn-gray" style="margin-top:4px;">
+                                + <?php echo $cName ?>
                             </button>
                         <?php endforeach; ?>
                     </div>
@@ -290,7 +290,7 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
             <!-- SEZIONE ITEM (visibile solo se è stato scelto un personaggio) -->
             <?php if ($previewCharObj): ?>
                 <div class="sub-box">
-                    <h4>Step B — Oggetti della Run (<?= count($previewItemObjs) ?>)</h4>
+                    <h4>Step B — Oggetti della Run (<?php echo count($previewItemObjs) ?>)</h4>
 
                     <div style="margin-bottom:10px;">
                         <?php if (empty($previewItemObjs)): ?>
@@ -298,23 +298,23 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
                         <?php else: ?>
                             <?php foreach ($previewItemObjs as $idx => $it): ?>
                                 <span class="chip">
-                                    <img class="sprite" src="<?= htmlspecialchars($it->image_url) ?>" alt="" style="width:22px; height:22px;">
-                                    <?= htmlspecialchars($it->name) ?>
-                                    <button type="submit" name="remove_index" value="<?= $idx ?>" style="background:none; border:none; color:#ff6b6b; cursor:pointer; font-weight:bold;" title="Rimuovi">✕</button>
+                                    <img class="sprite" src="<?php echo $it->image_url ?>" alt="" style="width:22px; height:22px;">
+                                    <?php echo $it->name ?>
+                                    <button type="submit" name="remove_index" value="<?php echo $idx ?>" style="background:none; border:none; color:#ff6b6b; cursor:pointer; font-weight:bold;" title="Rimuovi">✕</button>
                                 </span>
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </div>
 
-                    <input type="text" name="item_search_query" value="<?= htmlspecialchars($itemSearchQuery) ?>" placeholder="Cerca item (es. Brimstone, The D6, Void)">
+                    <input type="text" name="item_search_query" value="<?php echo $itemSearchQuery ?>" placeholder="Cerca item (es. Brimstone, The D6, Void)">
                     <button type="submit" name="action" value="search_item" class="btn btn-blue">Cerca Item</button>
 
                     <?php if (!empty($itemSearchResults)): ?>
                         <div style="margin-top:8px;">
                             <small>Clicca per aggiungere all'inventario:</small><br>
                             <?php foreach ($itemSearchResults as $iName): ?>
-                                <button type="submit" name="item_to_add" value="<?= htmlspecialchars($iName) ?>" class="btn btn-gray" style="margin-top:4px;">
-                                    + <?= htmlspecialchars($iName) ?>
+                                <button type="submit" name="item_to_add" value="<?php echo $iName ?>" class="btn btn-gray" style="margin-top:4px;">
+                                    + <?php echo $iName ?>
                                 </button>
                             <?php endforeach; ?>
                         </div>
@@ -324,7 +324,7 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
 
             <div style="margin-top:15px;">
                 <button type="submit" name="action" value="save_post" class="btn btn-green">
-                    <?= $editPostId !== null ? "Salva Modifiche Post" : "Pubblica Post" ?>
+                    <?php echo $editPostId !== null ? "Salva Modifiche Post" : "Pubblica Post" ?>
                 </button>
                 <?php if ($editPostId !== null): ?>
                     <a href="?" class="btn btn-gray">Annulla Modifica</a>
@@ -336,9 +336,9 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
     <!-- BACHECA POST + RICERCA GLOBALE -->
     <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h2 style="margin:0;">Bacheca Post (<?= count($posts) ?>)</h2>
+            <h2 style="margin:0;">Bacheca Post (<?php echo count($posts) ?>)</h2>
             <form method="GET">
-                <input type="text" name="q" value="<?= htmlspecialchars($boardSearch) ?>" placeholder="Cerca titolo, testo, personaggio o item...">
+                <input type="text" name="q" value="<?php echo $boardSearch ?>" placeholder="Cerca titolo, testo, personaggio o item...">
                 <button type="submit" class="btn btn-blue">Filtra</button>
                 <?php if ($boardSearch !== ''): ?>
                     <a href="?" class="btn btn-gray">Reset</a>
@@ -354,13 +354,13 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
             <div class="sub-box">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                     <div>
-                        <h3 style="margin:0 0 6px 0;">#<?= $p->id ?> — <?= htmlspecialchars($p->titolo) ?></h3>
-                        <p style="margin:0 0 10px 0; color:#ccc;"><?= nl2br(htmlspecialchars($p->descrizione)) ?></p>
+                        <h3 style="margin:0 0 6px 0;">#<?php echo $p->id ?> — <?php echo $p->titolo ?></h3>
+                        <p style="margin:0 0 10px 0; color:#ccc;"><?php echo nl2br($p->descrizione) ?></p>
                     </div>
                     <div>
-                        <a href="?action=load_edit&id=<?= $p->id ?>" class="btn btn-orange">Modifica</a>
+                        <a href="?action=load_edit&id=<?php echo $p->id ?>" class="btn btn-orange">Modifica</a>
                         <form method="POST" style="display:inline;">
-                            <input type="hidden" name="post_id" value="<?= $p->id ?>">
+                            <input type="hidden" name="post_id" value="<?php echo $p->id ?>">
                             <button type="submit" name="action" value="delete_post" class="btn btn-red">Elimina</button>
                         </form>
                     </div>
@@ -369,21 +369,21 @@ $posts = (trim($boardSearch) !== '') ? $repo->searchPosts($boardSearch) : $repo-
                 <?php if ($p->run !== null): ?>
                     <div style="background:#14151e; padding:10px; border-radius:6px;">
                         <div style="margin-bottom:6px;">
-                            <img class="sprite" src="<?= htmlspecialchars($p->run->character->image_url) ?>" alt="">
+                            <img class="sprite" src="<?php echo $p->run->character->image_url ?>" alt="">
                             <strong>Personaggio:</strong>
-                            <a class="link" href="?inspect_char_id=<?= $p->run->character->id ?>">
-                                <?= htmlspecialchars($p->run->character->name) ?>
+                            <a class="link" href="?inspect_char_id=<?php echo $p->run->character->id ?>">
+                                <?php echo $p->run->character->name ?>
                             </a>
                             <?php if ($p->run->seed): ?>
-                                | <strong>Seed:</strong> <code><?= htmlspecialchars($p->run->seed) ?></code>
+                                | <strong>Seed:</strong> <code><?php echo $p->run->seed ?></code>
                             <?php endif; ?>
                         </div>
 
                         <div>
                             <?php foreach ($p->run->items as $it): ?>
-                                <a class="chip link" href="?inspect_item_id=<?= $it->id ?>">
-                                    <img class="sprite" src="<?= htmlspecialchars($it->image_url) ?>" alt="" style="width:24px; height:24px;">
-                                    <?= htmlspecialchars($it->name) ?>
+                                <a class="chip link" href="?inspect_item_id=<?php echo $it->id ?>">
+                                    <img class="sprite" src="<?php echo $it->image_url ?>" alt="" style="width:24px; height:24px;">
+                                    <?php echo $it->name ?>
                                 </a>
                             <?php endforeach; ?>
                         </div>

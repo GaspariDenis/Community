@@ -1,25 +1,9 @@
 <?php
-
+    $searchPath = "home";
+    include_once barraRicercaPath;
     $repo = Repository::getInstance();
-    $searchQuery = trim($_POST["search_query"] ?? "");
     $posts = $searchQuery != "" ? $repo->searchPosts($searchQuery) : $repo->getPosts();
 ?>
-
-<!-- Barra di ricerca -->
-<div class="search-bar">
-    <form method="post" action=".">
-        <input type="hidden" name="path" value="home">
-        <input type="text" name="search_query" value="<?php echo $searchQuery ?>" placeholder="Cerca nei post...">
-        <button type="submit">Cerca</button>
-    </form>
-
-    <?php if ($searchQuery !== ""): ?>
-        <form method="post" action="." style="display:inline;">
-            <input type="hidden" name="path" value="home">
-            <button type="submit">Mostra tutti</button>
-        </form>
-    <?php endif; ?>
-</div>
 
 <?php
     if(count($posts) == 0):
@@ -30,7 +14,7 @@
         foreach($posts as $post): 
     ?>
         <?php 
-            $currentPost = new Post($post->id, $post->titolo, $post->body, $post->run);
+            $currentPost = new Post($post->id, $post->titolo, $post->descrizione, $post->run);
         ?>
         <div class="card">
             <h3><?php echo $currentPost->titolo ?></h3>

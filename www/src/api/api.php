@@ -367,16 +367,15 @@ class IsaacApi
     /**
      * Estrae un parametro dal template Infobox nel wikitext.
      */
-    private function extractInfoboxField(string $wikitext, string $field): ?string
+        private function extractInfoboxField(string $wikitext, string $field): ?string
     {
-        $pattern = '/(?:\n|\{\{)\s*\|\s*' . preg_quote($field, '/') . '\s*=\s*([^\n|}]+)/i';
+        // Cattura tutto dal "=" fino al prossimo "\n | nome =" oppure fino a "\n }}" o fine riga infobox
+        $pattern = '/(?:\n|\{\{)\s*\|\s*' . preg_quote($field, '/') . '\s*=\s*(.*?)(?=\n\s*\|\s*[a-z0-9_ ]+\s*=|\n\s*\}\}|\}\}\s*\n)/is';
         if (preg_match($pattern, $wikitext, $matches)) {
             return trim($matches[1]);
         }
         return null;
     }
-
-
 
     /**
      * Rimuove la sintassi tipica della Wiki (link [[...]], template {{...}}, grassetti) rendendo il testo pulito.

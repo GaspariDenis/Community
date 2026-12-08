@@ -1,3 +1,3 @@
 <?php
-    define("ACTIVE_TEST", true);
+    define("ACTIVE_TEST", false);
 ?>

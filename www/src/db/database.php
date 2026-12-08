@@ -207,12 +207,13 @@ class Database {
                 left join item i on ri.item_id = i.id
             where
                 p.titolo like ? or
-                p.body = ? or
+                p.body like ? or
                 c.character_name like ? or
-                i.item_name like ?
+                i.item_name like ? or
+                r.seed like ?;
         ";
         $statement = $this->db->prepare($query);
-        $statement->execute([$search, $search, $search, $search]);
+        $statement->execute([$search, $search, $search, $search, $search]);
         $items = $statement->fetchAll(PDO::FETCH_OBJ);
 
         $outs = [];

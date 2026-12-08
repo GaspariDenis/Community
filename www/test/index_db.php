@@ -151,11 +151,11 @@ $postsList = ($searchQuery !== '') ? $db->searchPosts($searchQuery) : $db->getPo
     <h1>Test Isolato Database (`Database.php`)</h1>
 
     <?php if ($error): ?>
-        <div class="err"><strong>Errore SQL/PHP:</strong> <?= htmlspecialchars($error) ?></div>
+        <div class="err"><strong>Errore SQL/PHP:</strong> <?php echo $error ?></div>
     <?php endif; ?>
 
     <?php foreach ($logs as $msg): ?>
-        <div class="log"><?= htmlspecialchars($msg) ?></div>
+        <div class="log"><?php echo $msg ?></div>
     <?php endforeach; ?>
 
     <div class="box">
@@ -173,7 +173,7 @@ $postsList = ($searchQuery !== '') ? $db->searchPosts($searchQuery) : $db->getPo
     <div class="box">
         <h3>2. Test Ricerca (`searchPosts`)</h3>
         <form method="GET">
-            <input type="text" name="search" value="<?= htmlspecialchars($searchQuery) ?>" placeholder="Cerca titolo, testo, Azazel, Brimstone...">
+            <input type="text" name="search" value="<?php echo $searchQuery ?>" placeholder="Cerca titolo, testo, Azazel, Brimstone...">
             <button class="btn btn-blue" type="submit">Cerca nel DB</button>
             <?php if ($searchQuery !== ''): ?>
                 <a href="./index_db.php" style="color: #a8dadc; margin-left: 10px;">Reset filtro</a>
@@ -182,7 +182,7 @@ $postsList = ($searchQuery !== '') ? $db->searchPosts($searchQuery) : $db->getPo
     </div>
 
     <div class="box">
-        <h3>3. Risultati letti dal Database (<?= count($postsList) ?>)</h3>
+        <h3>3. Risultati letti dal Database (<?php echo count($postsList) ?>)</h3>
 
         <?php if (empty($postsList)): ?>
             <p style="color: #aaa;">Nessun post trovato nel database.</p>
@@ -192,25 +192,25 @@ $postsList = ($searchQuery !== '') ? $db->searchPosts($searchQuery) : $db->getPo
             <div class="post-card">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                     <div>
-                        <h4 style="margin:0 0 6px 0;">#<?= $p->id ?> — <?= htmlspecialchars($p->titolo) ?></h4>
-                        <p style="margin:0 0 10px 0; color:#ccc;"><?= htmlspecialchars($p->descrizione) ?></p>
+                        <h4 style="margin:0 0 6px 0;">#<?php echo $p->id ?> — <?php echo $p->titolo ?></h4>
+                        <p style="margin:0 0 10px 0; color:#ccc;"><?php echo $p->descrizione ?></p>
                     </div>
                     <div>
                         <form method="POST" style="display:inline;">
                             <input type="hidden" name="action" value="update_post">
-                            <input type="hidden" name="post_id" value="<?= $p->id ?>">
+                            <input type="hidden" name="post_id" value="<?php echo $p->id ?>">
                             <button class="btn btn-orange" type="submit">Modifica (Azazel + Sacred Heart)</button>
                         </form>
                         <?php if ($p->run !== null): ?>
                             <form method="POST" style="display:inline;">
                                 <input type="hidden" name="action" value="remove_run">
-                                <input type="hidden" name="post_id" value="<?= $p->id ?>">
+                                <input type="hidden" name="post_id" value="<?php echo $p->id ?>">
                                 <button class="btn btn-blue" type="submit">Scollega Run</button>
                             </form>
                         <?php endif; ?>
                         <form method="POST" style="display:inline;">
                             <input type="hidden" name="action" value="delete_post">
-                            <input type="hidden" name="post_id" value="<?= $p->id ?>">
+                            <input type="hidden" name="post_id" value="<?php echo $p->id ?>">
                             <button class="btn btn-red" type="submit">Elimina</button>
                         </form>
                     </div>
@@ -218,16 +218,16 @@ $postsList = ($searchQuery !== '') ? $db->searchPosts($searchQuery) : $db->getPo
 
                 <?php if ($p->run !== null): ?>
                     <div style="background:#151620; padding:10px; border-radius:6px; margin-top:8px;">
-                        <strong>Run #<?= $p->run->id ?></strong> —
-                        Personaggio: <strong><?= htmlspecialchars($p->run->character->name) ?></strong> (ID: <?= $p->run->character->id ?>)
+                        <strong>Run #<?php echo $p->run->id ?></strong> —
+                        Personaggio: <strong><?php echo $p->run->character->name ?></strong> (ID: <?php echo $p->run->character->id ?>)
                         <?php if ($p->run->seed): ?>
-                            | Seed: <code><?= htmlspecialchars($p->run->seed) ?></code>
+                            | Seed: <code><?php echo $p->run->seed ?></code>
                         <?php endif; ?>
                         <div style="margin-top:6px;">
                             <?php foreach ($p->run->items as $it): ?>
                                 <span class="item-chip">
-                                    <?= htmlspecialchars($it->name) ?>
-                                    (ID: <?= $it->id ?>, Q<?= $it->quality ?><?= $it->is_active ? ", {$it->recharge} cariche" : ', passivo' ?>)
+                                    <?php echo $it->name ?>
+                                    (ID: <?php echo $it->id ?>, Q<?php echo $it->quality ?><?php echo $it->is_active ? ", {$it->recharge} cariche" : ', passivo' ?>)
                                 </span>
                             <?php endforeach; ?>
                         </div>

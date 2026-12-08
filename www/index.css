@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Permanent+Marker&display=swap");
-
+ 
 :root {
   --basement: #1b1512;
   --basement-light: #2a201b;
@@ -9,15 +9,15 @@
   --blood-dark: #701810;
   --tear: #7fb4d6;
   --tear-dark: #4e83a6;
-
+ 
   --font-display: "Permanent Marker", "Segoe Print", "Comic Sans MS", cursive;
   --font-body: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
 }
-
+ 
 * {
   box-sizing: border-box;
 }
-
+ 
 body {
   margin: 0;
   min-height: 100vh;
@@ -39,9 +39,9 @@ body {
   font-size: 1.2rem;
   line-height: 1.5;
 }
-
+ 
 /* ---------- Intestazione e navigazione principale ---------- */
-
+ 
 body > .title {
   display: flex;
   flex-wrap: wrap;
@@ -52,7 +52,7 @@ body > .title {
   padding: 2rem 1.25rem 1rem;
   border-bottom: 3px solid var(--blood);
 }
-
+ 
 body > .title h2 {
   flex: 1 0 100%;
   margin: 0 0 0.5rem;
@@ -64,13 +64,13 @@ body > .title h2 {
   text-shadow: 3px 3px 0 var(--blood-dark);
   transform: rotate(-1deg);
 }
-
+ 
 body > .title form {
   margin: 0;
 }
-
+ 
 /* ---------- Pulsanti ---------- */
-
+ 
 button,
 input[type="submit"] {
   padding: 0.45rem 1.1rem;
@@ -85,34 +85,34 @@ input[type="submit"] {
     transform 0.1s ease,
     background-color 0.1s ease;
 }
-
+ 
 button:hover,
 input[type="submit"]:hover {
   background: var(--blood-dark);
   transform: rotate(-1.5deg);
 }
-
+ 
 button:active,
 input[type="submit"]:active {
   transform: translateY(2px);
 }
-
+ 
 /* ---------- Contenuto ---------- */
-
+ 
 .body {
   max-width: 52rem;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 3rem;
 }
-
+ 
 .body > h3 {
   font-family: var(--font-display);
   font-weight: 400;
   color: var(--tear);
 }
-
+ 
 /* ---------- Post (Home, Modifica ed Eliminazione) ---------- */
-
+ 
 .card,
 .card-deletion {
   margin-bottom: 1.5rem;
@@ -124,17 +124,17 @@ input[type="submit"]:active {
   color: var(--ink);
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
 }
-
+ 
 .card:nth-child(even),
 .card-deletion:nth-child(even) {
   transform: rotate(0.4deg);
 }
-
+ 
 .card:nth-child(odd),
 .card-deletion:nth-child(odd) {
   transform: rotate(-0.3deg);
 }
-
+ 
 .card h3,
 .card-deletion h3 {
   margin: 0 0 0.4rem;
@@ -144,7 +144,7 @@ input[type="submit"]:active {
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
-
+ 
 .card h4,
 .card-deletion h4 {
   margin: 0;
@@ -153,9 +153,9 @@ input[type="submit"]:active {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-
+ 
 /* Intestazione interna delle card di modifica/eliminazione */
-
+ 
 .card-deletion .title {
   display: flex;
   justify-content: space-between;
@@ -165,39 +165,39 @@ input[type="submit"]:active {
   padding-bottom: 0.5rem;
   border-bottom: 2px dashed rgba(43, 29, 23, 0.3);
 }
-
+ 
 .card-deletion .title h3 {
   margin: 0;
   flex: 1;
 }
-
+ 
 .card-deletion .title form {
   margin: 0;
   flex-shrink: 0;
 }
-
+ 
 .card-deletion .title button {
   border-color: var(--ink);
   font-size: 0.95rem;
   padding: 0.35rem 0.9rem;
 }
-
+ 
 /* Stile specifico per la card quando contiene il pulsante Modifica */
 .card-deletion:has(input[name="modify"]) {
   border-left-color: var(--tear-dark);
 }
-
+ 
 .card-deletion:has(input[name="modify"]) .title button {
   background: var(--tear-dark);
   color: var(--paper);
 }
-
+ 
 .card-deletion:has(input[name="modify"]) .title button:hover {
   background: #3b6887;
 }
-
+ 
 /* ---------- Form di creazione e modifica post ---------- */
-
+ 
 .body form:has(textarea) {
   max-width: 36rem;
   padding: 1.25rem 1.4rem 1.5rem;
@@ -205,18 +205,18 @@ input[type="submit"]:active {
   border-radius: 8px 14px 9px 16px;
   background: var(--basement-light);
 }
-
+ 
 .body form:has(textarea) br {
   display: none;
 }
-
+ 
 .body label {
   display: block;
   margin-bottom: 0.25rem;
   font-family: var(--font-display);
   font-size: 1.1rem;
 }
-
+ 
 .body input[type="text"],
 .body textarea {
   display: block;
@@ -230,43 +230,306 @@ input[type="submit"]:active {
   font-family: var(--font-body);
   font-size: 1.15rem;
 }
-
+ 
 .body textarea {
   min-height: 9rem;
   resize: vertical;
 }
-
+ 
 /* ---------- Accessibilità e Responsive ---------- */
-
+ 
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--tear);
   outline-offset: 3px;
 }
-
+ 
 @media (max-width: 480px) {
   body {
     font-size: 1.1rem;
   }
-
+ 
   .card,
   .card-deletion {
     padding: 0.9rem 1rem 1.1rem;
   }
-
+ 
   .card-deletion .title {
     flex-direction: column;
     align-items: stretch;
   }
-
+ 
   .card-deletion .title button {
     width: 100%;
   }
 }
-
+ 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
   }
 }
+ 
+/* ---------- Elementi comuni ---------- */
+ 
+img {
+  max-width: 100%;
+  flex-shrink: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+ 
+hr {
+  margin: 1.25rem 0;
+  border: 0;
+  border-top: 2px dashed currentColor;
+  opacity: 0.35;
+}
+ 
+code {
+  padding: 0.05rem 0.4rem;
+  border: 2px dashed currentColor;
+  border-radius: 4px;
+  font-size: 1.05em;
+  letter-spacing: 0.08em;
+}
+ 
+/* ---------- Barra di ricerca ---------- */
+ 
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+ 
+.search-bar form {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+}
+ 
+.search-bar form:first-child {
+  flex: 1 1 18rem;
+}
+ 
+.search-bar input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+ 
+/* ---------- Schede di dettaglio (personaggio e oggetto) ---------- */
+ 
+.card-character,
+.item-detail {
+  padding: 1.3rem 1.4rem;
+  border: 3px solid var(--ink);
+  border-left: 10px solid var(--tear-dark);
+  border-radius: 4px 12px 6px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  overflow-wrap: anywhere;
+}
+ 
+.character-header,
+.item-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+ 
+.character-header h3,
+.item-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+ 
+.character-header p,
+.item-header p {
+  margin: 0.3rem 0 0;
+}
+ 
+.character-body h4,
+.item-body h4,
+.run-details h4 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+ 
+/* ---------- Run (Home e dettaglio post) ---------- */
+ 
+.card form {
+  margin: 0;
+}
+ 
+.card > form {
+  margin-top: 1rem;
+}
+ 
+.card button,
+.card-character button,
+.item-detail button {
+  border-color: var(--ink);
+}
+ 
+.run {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 2px dashed rgba(43, 29, 23, 0.3);
+}
+ 
+.run .run-character,
+.run .run-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+ 
+/* Personaggio e oggetti cliccabili */
+.card .run button,
+.card .run-details button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border-width: 2px;
+  background: #d8c7a3;
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  line-height: 1.3;
+}
+ 
+.card .run button:hover,
+.card .run-details button:hover {
+  background: #c9b386;
+}
+ 
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+ 
+.card .item-card-btn {
+  width: 100%;
+  height: 100%;
+}
+ 
+/* ---------- Anteprima run (Modifica ed Eliminazione) ---------- */
+ 
+.run-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 2px dashed rgba(43, 29, 23, 0.3);
+}
+ 
+/* ---------- Selezione della run nei form ---------- */
+ 
+.body form:has(textarea) h3,
+.body form:has(textarea) h4 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--tear);
+}
+ 
+.selected-character {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+ 
+.selected-character label,
+.selected-character input[type="text"] {
+  flex: 1 0 100%;
+  margin: 0;
+}
+ 
+.body input[name="char_query"],
+.body input[name="item_query"] {
+  margin-bottom: 0.6rem;
+}
+ 
+.search-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding: 0.8rem;
+  border: 2px dashed var(--tear);
+  border-radius: 8px;
+}
+ 
+.search-results p {
+  flex: 1 0 100%;
+  margin: 0;
+}
+ 
+.search-results button {
+  background: var(--tear-dark);
+}
+ 
+.search-results button:hover {
+  background: #3b6887;
+}
+ 
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed rgba(232, 220, 196, 0.35);
+}
+ 
+.item-row span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+ 
+.item-row button,
+.selected-character button {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.9rem;
+}
+ 
+.error {
+  padding: 0.6rem 1rem;
+  border: 3px solid var(--paper);
+  border-radius: 6px 10px 7px 11px;
+  background: var(--blood-dark);
+}
+ 
+/* ---------- Avviso modalità test (config.php) ---------- */
+ 
+.test-active {
+  width: calc(100% - 2.5rem);
+  max-width: 36rem;
+  margin: 3rem auto;
+  padding: 1.5rem;
+  border: 4px dashed var(--paper);
+  border-radius: 8px 14px 9px 16px;
+  background: var(--blood-dark);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+}
+ 

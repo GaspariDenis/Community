@@ -1,4 +1,12 @@
 <?php
+    include_once __DIR__ . "/test/config.php";
+
+    if(ACTIVE_TEST): ?>
+        <link rel="stylesheet" href="index.css">
+        <h1 class="test-active">Test attivo, disabilitare la modalità test</h1>
+        <?php exit(); ?>
+<?php endif;
+
     define("homePath", __DIR__ . "/common/home.php");
     define("inserisciPostPath", __DIR__ . "/common/inserimento.php");
     define("eliminaPostPath", __DIR__ . "/common/eliminazione.php");
@@ -7,6 +15,7 @@
     define("viewPostPath", __DIR__ . "/common/visualizzaPost.php");
     define("viewItemPath", __DIR__ . "/common/visualizzaItem.php");
     define("viewCharacterPath", __DIR__ . "/common/visualizzaCharacter.php");
+    define("barraRicercaPath", __DIR__ . "/common/barraRicerca.php");
     define("index", "index.php");
 
     include_once __DIR__ . "/src/repo/repository.php";
