@@ -1,17 +1,34 @@
 <?php
     include_once "config.php";
-    include_once Database;
 
     $repo = Repository::getInstance();
 
-    if(isset($_POST["delete"])){
+    if(isset($_POST["logout"]) && $repo->isLogged()){
+        $repo->logout();    
+        header("Location: " . index);
+        exit();
+    }
+
+    if(isset($_POST["login"]) && !$repo->isLogged()){
+        $repo->login($_POST["username"], $_POST["password"]);
+        header("Location: " . index);
+        exit();
+    }
+
+    if(isset($_POST["register"]) && !$repo->isLogged()){
+        $repo->register($_POST["username"], $_POST["password"]);
+        header("Location: " . index);
+        exit();
+    }
+
+    if(isset($_POST["delete"]) && $repo->isLogged()){
         $repo->deletePost($_POST["delete"]);
 
         header("Location: " . index);
         exit();
     }
 
-    if(isset($_POST["modify"])){
+    if(isset($_POST["modify"]) && $repo->isLogged()) {
         $postId = (int) $_POST["modify"];
         $titolo = trim($_POST["titolo"] ?? "");
         $body = trim($_POST["body"] ?? "");
@@ -27,7 +44,7 @@
         $_POST["path"] = "modifyAction";
     }
 
-    if (isset($_POST["create"])) {
+    if (isset($_POST["create"]) && $repo->isLogged()) {
         $titolo = trim($_POST["titolo"] ?? "");
         $body = trim($_POST["body"] ?? "");
         $charName = !empty($_POST["selected_character"]) ? $_POST["selected_character"] : null;
@@ -52,7 +69,17 @@
 </head>
 <body>
     <div class="title">
-        <h2>The Binding of Isaac Community</h2>
+        <div class="title-text">
+            <h2>The Binding of Isaac Community</h2>
+            <form method="post" action=".">
+                <?php if($repo->isLogged()): ?>
+                    <button type="submit" name="logout" value="logoutOperation">Logout</button>
+                <?php else: ?>
+                    <button type="submit" name="path" value="login">Login</button>
+                    <button type="submit" name="path" value="register">Register</button>
+                <?php endif; ?>
+            </form>
+        </div>
         <form method="post" action=".">
             <input type="hidden" name="path" value="home">
             <button type="submit">Home</button>
@@ -103,6 +130,12 @@
                     break;
                 case "viewCharacter":
                     include_once viewCharacterPath;
+                    break;
+                case "login":
+                    include_once loginPath;
+                    break;
+                case "register":
+                    include_once registerPath;
                     break;
                 default :
                     echo "<h3>La pagina non esiste</h3>";

@@ -26,11 +26,13 @@ if (isset($_POST["conferma_reset"])) {
         $pdo->exec("DELETE FROM `run`;");
         $pdo->exec("DELETE FROM `item`;");
         $pdo->exec("DELETE FROM `character`;");
+        $pdo->exec("DELETE FROM `user`;");
 
         // Azzera i contatori AUTO_INCREMENT delle tabelle con ID automatico
         $pdo->exec("ALTER TABLE `run_item` AUTO_INCREMENT = 1;");
         $pdo->exec("ALTER TABLE `post` AUTO_INCREMENT = 1;");
         $pdo->exec("ALTER TABLE `run` AUTO_INCREMENT = 1;");
+        $pdo->exec("ALTER TABLE `user` AUTO_INCREMENT = 1;");
 
         $messaggio = "Database svuotato completamente e contatori AUTO_INCREMENT azzerati.";
     } catch (Throwable $e) {

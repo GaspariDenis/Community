@@ -44,14 +44,27 @@ CREATE TABLE `run_item` (
         ON DELETE RESTRICT                                -- Impedisce di cancellare un item dal DB se è usato in una run
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+CREATE TABLE `user` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `username` VARCHAR(50) NOT NULL UNIQUE,
+    `password_hash` CHAR(60) NOT NULL,                       -- Hash della password (bcrypt)
+    PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 CREATE TABLE `post` (
     `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `titolo` VARCHAR(256) NOT NULL,
     `body` TEXT NOT NULL,
     `run_id` INT UNIQUE DEFAULT NULL,                            -- NULL se il post non ha una run collegata (relazione 0..1)
+    `user_id` INT UNSIGNED NOT NULL,                                 -- Chiave esterna verso user (ogni post ha 1 autore)
     PRIMARY KEY (`id`),
     
     CONSTRAINT `fk_post_run`
         FOREIGN KEY (`run_id`) REFERENCES `run`(`id`)
-        ON UPDATE CASCADE
+        ON UPDATE CASCADE,
+    CONSTRAINT `fk_post_user`
+        FOREIGN KEY (`user_id`) REFERENCES `user`(`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+-- ID dell utente sarà il nome. nel cookie metto hash(nome + hash(password))

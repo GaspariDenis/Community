@@ -1,6 +1,11 @@
 <?php
 $repo = Repository::getInstance();
 
+if(!$repo->isLogged()){
+    include notLoggedPath;
+    return;
+}
+
 // Recupero dello stato stateless dai campi POST
 $titolo = $_POST["titolo"] ?? "";
 $body = $_POST["body"] ?? "";

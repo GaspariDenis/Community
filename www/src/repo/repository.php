@@ -2,6 +2,7 @@
     include_once __DIR__ . "/config.php";
     include_once Database;
     include_once IsaacApi;
+    include_once Cookie;
 
     class Repository{
         private Database $db;
@@ -9,9 +10,21 @@
 
         private static ?Repository $instance = null;
 
+        private?string $user_id;
+
+        public function isLogged() : bool{
+            return $this->user_id !== null;
+        }
+
+        public function getUserId(): ?string {
+            return $this->user_id;
+        }
+
         private function __construct() {
             $this->db = Database::getInstance();
             $this->api = new IsaacApi();
+            $token = Cookie::getCookie("token");
+            $this->user_id = $token == null ? null : $this->db->getUserIdByToken( $token );
         }
 
         public static function getInstance(): Repository {
@@ -85,6 +98,20 @@
             return $out;
         }
 
+        public function getMyPosts(): array {
+            $posts = $this->db->getMyPosts($this->user_id);
+            $out = [];
+            foreach ($posts as $post) {
+                $out[] = new Post(
+                    $post->id,
+                    $post->titolo,
+                    $post->descrizione,
+                    $this->mapRunDbToVo($post->run)
+                );
+            }
+            return $out;
+        }
+
         public function getPostById(int $id): ?Post {
             $post = $this->db->getPost($id);
             if($post == null) return null;
@@ -110,15 +137,33 @@
             return $out;
         }
 
+        public function searchMyPosts(string $query): array {
+            $posts = $this->db->searchMyPosts($query, $this->user_id);
+            $out = [];
+            foreach ($posts as $post) {
+                $out[] = new Post(
+                    $post->id,
+                    $post->titolo,
+                    $post->descrizione,
+                    $this->mapRunDbToVo($post->run)
+                );
+            }
+            return $out;
+        }
+
         public function createPost(
             string $titolo, 
             string $descrizione, 
             ?string $characterName = null, 
             array $itemNames = [], 
             ?string $seed = null): void {
+            if(!$this->isLogged()) {
+                return;
+            }
             $ins = new PostDB();
             $ins->titolo = $titolo;
             $ins->descrizione = $descrizione;
+            $ins->userId = $this->user_id;
             if($characterName != null){
                 $ins->run = new RunDB();
                 $ins->run->seed = $seed;
@@ -137,8 +182,13 @@
             string $descrizione, 
             ?string $characterName = null, 
             array $itemNames = [], 
-            ?string $seed = null): void 
+            ?string $seed = null,
+            ): void 
             {
+            $post = $this->db->getPost($postId);
+            if(!$this->isLogged() || $post == null || $this->user_id != $post->userId) {
+                return;
+            }
             $upd = new PostDB();
             $upd->id = $postId;
             $upd->titolo = $titolo;
@@ -156,7 +206,11 @@
         }
 
         public function deletePost(int $id): void {
-            $this->db->deletePost($id);
+            $post = $this->db->getPost($id);
+            if(!$this->isLogged() || $post == null || $this->user_id != $post->userId) {
+                return;
+            }
+            $this->db->deletePost($id, $this->user_id);
         }
 
         //private utils
@@ -217,5 +271,28 @@
             );
         }   
 
+        public function login(string $username, string $password): bool {
+            if($this->db->checkUser($username, $password)) {
+                $this->user_id = $this->db->getUser($username);
+                Cookie::setCookie("token", $this->db->getToken($this->user_id));
+                return true;
+            }
+            return false;
+        }
+
+        public function register(string $username, string $password) : bool {
+            if($this->db->getUser($username) != "")
+                return false;
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+            $this->db->createUser($username, $hash);
+            $this->user_id = $this->db->getUser($username);
+            Cookie::setCookie("token", $this->db->getToken($this->user_id));
+            return true;
+        }
+
+        public function logout(): void {
+            $this->user_id = null;
+            Cookie::deleteCookie("token");
+        }
     }
 ?>

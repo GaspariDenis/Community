@@ -171,7 +171,7 @@ class Database {
     //Post
 
     public function getPosts() : array {
-        $query = "select id, titolo, body as descrizione, run_id from post";
+        $query = "select id, user_id, titolo, body as descrizione, run_id from post";
         $statement = $this->db->prepare($query);
         $statement->execute();
         $tmp = $statement->fetchAll(PDO::FETCH_OBJ);
@@ -180,6 +180,7 @@ class Database {
         foreach($tmp as $item) {
             $post = new PostDB();
             $post->id = $item->id;
+            $post->userId = $item->user_id;
             $post->titolo = $item->titolo;
             $post->descrizione = $item->descrizione;
             $post->run = ($item->run_id != null) ? $this->getRun($item->run_id) : null;
@@ -187,6 +188,26 @@ class Database {
         }
         return $outs;
     }
+
+    public function getMyPosts(string $userId): array {
+        $query = "select id, user_id, titolo, body as descrizione, run_id from post where user_id = ?";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$userId]);
+        $tmp = $statement->fetchAll(PDO::FETCH_OBJ);
+
+        $outs = [];
+        foreach($tmp as $item) {
+            $post = new PostDB();
+            $post->id = $item->id;
+            $post->userId = $item->user_id;
+            $post->titolo = $item->titolo;
+            $post->descrizione = $item->descrizione;
+            $post->run = ($item->run_id != null) ? $this->getRun($item->run_id) : null;
+            $outs[] = $post;
+        }
+        return $outs;
+    }
+    
 
     public function searchPosts(string $search) : array {
         $search = trim($search);
@@ -228,9 +249,52 @@ class Database {
         return $outs;
     }
 
+    public function searchMyPosts(string $search, string $userId): array {
+        $search = trim($search);
+        if($search == "") {
+            return $this->getMyPosts($userId);
+        }
+        $search = "%" . $search ."%";
+        $query = "
+            select 
+                p.id,
+                p.titolo,
+                p.body as descrizione,
+                p.run_id
+            from post p
+                left join run r on p.run_id = r.id
+                left join `character` c on r.character_id = c.id
+                left join run_item ri on r.id = ri.run_id
+                left join item i on ri.item_id = i.id
+            where
+                p.user_id = ? and
+                (
+                p.titolo like ? or
+                p.body like ? or
+                c.character_name like ? or
+                i.item_name like ? or
+                r.seed like ?
+                );
+        ";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$userId, $search, $search, $search, $search, $search]);
+        $items = $statement->fetchAll(PDO::FETCH_OBJ);
+
+        $outs = [];
+        foreach($items as $item) {
+            $post = new PostDB();
+            $post->id = $item->id;
+            $post->titolo = $item->titolo;
+            $post->descrizione = $item->descrizione;
+            $post->run = ($item->run_id != null) ? $this->getRun($item->run_id) : null;
+            $outs[] = $post;
+        }
+        return $outs;
+    }
+
     public function getPost(int $id) : ?PostDB {
         $query = "
-            select id, titolo, body as descrizione, run_id from post where id = ?;
+            select id, user_id, titolo, body as descrizione, run_id from post where id = ?;
         ";
         $statement = $this->db->prepare($query);
         $statement->execute([$id]);
@@ -242,6 +306,7 @@ class Database {
 
         $out = new PostDB();
         $out->id = $post->id;
+        $out->userId = $post->user_id;
         $out->titolo = $post->titolo;
         $out->descrizione = $post->descrizione;
         $out->run = ($post->run_id != null) ? $this->getRun($post->run_id) : null;
@@ -277,10 +342,10 @@ class Database {
         }
 
         $query = "
-            insert into post (titolo, body, run_id) values (?, ?, ?);
+            insert into post (titolo, body, run_id, user_id) values (?, ?, ?, ?);
         ";
         $statement = $this->db->prepare($query);
-        $statement->execute([$post->titolo, $post->descrizione, $post->run->id]);
+        $statement->execute([$post->titolo, $post->descrizione, $post->run->id, $post->userId]);
         $post->id = $this->db->lastInsertId();
         $this->db->commit();
 
@@ -292,7 +357,7 @@ class Database {
         }
     }
 
-    public function deletePost(int $id) : void {
+    public function deletePost(int $id, int $userId) : void {
         $query = "
             select run_id from post where id = ?;
         ";
@@ -301,10 +366,10 @@ class Database {
         $post = $statement->fetch(PDO::FETCH_OBJ);
 
         $query = "
-            delete from post where id = ?
+            delete from post where id = ? and user_id = ?;
         ";
         $statement = $this->db->prepare($query);
-        $statement->execute([$id]);
+        $statement->execute([$id, $userId]);
 
         if($post && $post->run_id != null){
             $query = "
@@ -395,6 +460,59 @@ class Database {
             }
             throw $e;
         }
+    }
+
+    // USER
+
+    public function createUser(string $username, string $hash) : void {
+        $query = "
+            insert into user (username, password_hash) values (?, ?);
+        ";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$username, $hash]);
+    }
+
+    public function deleteUser(string $userId) : void {
+        $query = "
+            delete from user where id = ?;
+        ";
+        $statement = $this->db->prepare((int) $query);
+        $statement->execute([$userId]);
+    }
+
+    public function checkUser(string $username, string $password): bool {
+        $query = "select password_hash from user where username = ? limit 1";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$username]);
+
+        $user = $statement->fetch(PDO::FETCH_OBJ);
+
+        if ($user && password_verify($password, $user->password_hash)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    public function getUser(string $username) : string {
+        $query = "select id from user where username = ? limit 1;";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$username]);
+        return (string) $statement->fetchColumn();
+    }
+
+    public function getToken(string $userId): string {
+        $query = "select sha2(concat(username, password_hash), 256) from user where id = ?";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$userId]);
+        return (string) $statement->fetchColumn();
+    }   
+    public function getUserIdByToken(string $token): ?string {
+        $query = "select id from user where sha2(concat(username, password_hash), 256) = ? limit 1";
+        $statement = $this->db->prepare($query);
+        $statement->execute([$token]);
+        $id = $statement->fetchColumn();
+        return $id === false ? null : (string) $id;
     }
 }
 

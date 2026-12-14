@@ -8,6 +8,7 @@ class PostDB {
     public string $descrizione;
     public int $id;
     public ?RunDB $run = null;
+    public string $userId;
 }
 
 ?>

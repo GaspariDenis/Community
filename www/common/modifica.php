@@ -1,8 +1,12 @@
 <?php
+    $repo = Repository::getInstance();
+    if(!$repo->isLogged()){
+        include notLoggedPath;
+        return;
+    }
     $searchPath = "modifyPost";
     include_once barraRicercaPath;
-    $repo = Repository::getInstance();
-    $posts = $searchQuery != "" ? $repo->searchPosts($searchQuery) : $repo->getPosts();
+    $posts = $searchQuery != "" ? $repo->searchMyPosts($searchQuery) : $repo->getMyPosts();
 
     if(count($posts) == 0):
 ?>

@@ -1,5 +1,6 @@
 <?php
     include_once __DIR__ . "/test/config.php";
+    include_once __DIR__ ."/src/logger/logger.php";
 
     if(ACTIVE_TEST): ?>
         <link rel="stylesheet" href="index.css">
@@ -16,6 +17,9 @@
     define("viewItemPath", __DIR__ . "/common/visualizzaItem.php");
     define("viewCharacterPath", __DIR__ . "/common/visualizzaCharacter.php");
     define("barraRicercaPath", __DIR__ . "/common/barraRicerca.php");
+    define("loginPath", __DIR__ . "/common/login.php");
+    define("registerPath", __DIR__ . "/common/register.php");
+    define("notLoggedPath", __DIR__ . "/common/notLogged.php");
     define("index", "index.php");
 
     include_once __DIR__ . "/src/repo/repository.php";

@@ -8,6 +8,10 @@ include_once __DIR__ . "/../src/repo/repository.php";
 
 $repo = Repository::getInstance();
 
+if(!$repo->login("admin", "admin")){
+    $repo->register("admin","admin");
+}
+
 $logs = [];
 $error = null;
 

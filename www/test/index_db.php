@@ -95,6 +95,7 @@ try {
         $post->titolo = $post->titolo . ' [Modificato]';
         $post->descrizione = 'Run aggiornata: cambiato personaggio in Azazel e sostituiti gli item con Sacred Heart.';
         $post->run = $run;
+        $post->userId = 1;
 
         $db->updatePost($post);
         $logs[] = "UPDATE OK: PostDB #{$post->id} aggiornato con Azazel e Sacred Heart.";
@@ -115,7 +116,7 @@ try {
     // 5. TEST DELETE POST (e relativa run)
     if ($action === 'delete_post' && !empty($_POST['post_id'])) {
         $postId = (int) $_POST['post_id'];
-        $db->deletePost($postId);
+        $db->deletePost($postId, 1);
         $logs[] = "DELETE OK: Eliminato PostDB #{$postId} ed eventuale run collegata.";
     }
 
